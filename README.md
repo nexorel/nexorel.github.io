@@ -1,145 +1,85 @@
-# NEXOREL — Engineering Studio
+# AI Solutions — Official Website
 
-> **AUTOMATE. BUILD. DEPLOY.**  
-> *From idea to git push to production.*
+> **Engineering Intelligence. Building What’s Next.**
 
-NEXOREL is an early-stage engineering studio based in Tunis, Tunisia. We help small and growing businesses build reliable digital products, eliminate manual work with automated n8n pipelines, connect fragmented software tools, and operate cloud/DevOps infrastructure safely.
+The official website of **AI Solutions** — an AI and Engineering company helping businesses build intelligent systems, automate operations, and develop scalable software infrastructure across Tunisia, Europe, the United States, Canada, and international markets.
 
----
-
-## 🏛️ The Three Connected Pillars
-
-1. **Software Engineering**
-   - Full-stack web applications (React, TypeScript, Node.js, Spring Boot, Python)
-   - Strongly typed RESTful & GraphQL APIs with OpenAPI contracts
-   - Relational database schema design and migrations (PostgreSQL)
-   - Modular component architectures and design systems
-
-2. **Automation & AI-Assisted Workflows**
-   - Self-hosted and cloud n8n workflow orchestrations
-   - Multi-system data synchronization and real-time webhook architectures
-   - Supervised LLM pipelines with structured JSON validation and human-in-the-loop review
-   - Document extraction, candidate screening, and automated reporting
-
-3. **Reliable Infrastructure & DevOps**
-   - Multi-stage Docker containerization and Docker Compose environments
-   - Automated CI/CD pipelines via GitHub Actions
-   - Linux server hardening (CIS baseline, UFW, Fail2ban, SSH key-only auth)
-   - Zero-downtime releases, Let's Encrypt automated SSL, and health check monitoring
+**Live Site**: [https://nexorel.github.io/](https://nexorel.github.io/)  
+**Repository**: [https://github.com/nexorel/nexorel.github.io](https://github.com/nexorel/nexorel.github.io)
 
 ---
 
-## 🛠️ Technical Architecture
+## Key Features
 
-This website is engineered for speed, zero-downtime reliability, and accessible UX:
-
-- **Framework**: React 19 + TypeScript 5
-- **Build Tool**: Vite 6 (tree-shaking, sub-3-second builds)
-- **Styling**: Vanilla CSS Design System with custom CSS variables and dark technical aesthetic
-- **Routing**: Client-side routing with deep link fallback support for GitHub Pages, Cloudflare Pages, Netlify, and Vercel
-- **GitHub Integration**: Live client-side fetch from the official GitHub API with localStorage caching (TTL 30 min) to avoid rate limits
-- **SEO & Meta**: Complete Open Graph, Twitter cards, XML sitemap (`/sitemap.xml`), and `robots.txt`
-- **Zero Cost**: Engineered to deploy entirely on free tier infrastructure with zero upfront or monthly hosting fees
+- **Interactive System Topology Hero** — Lightweight high-DPI HTML5 Canvas visualization showing directional data flow across Client Apps, AI Agent Core, LLM & RAG Engine, n8n & API Bus, and Cloud / K8s Runtime.
+- **Technologies & Ecosystem Showcase** — Continuous opposite-direction vertical scrolling rails (desktop) and dual opposite-direction horizontal marquees (mobile) with interactive category filtering and tool inspection.
+- **8-Capability Engineering Workbench** — Bespoke technical SVG schematic, business problem, and concrete deliverables for AI Engineering, AI Agents, Business Automation, LLM Integration, Software Engineering, Cloud & DevOps, AI Infrastructure, and API Integration.
+- **7-Stage AI Agent Workflow Simulator** — Interactive scenarios (`Document Intelligence & Intake`, `Operations Triage & CRM Sync`, `Automated Reporting & Alerts`) with Play/Pause/Step controls and structured JSON payload inspection.
+- **4-Tier AI Infrastructure Stack & Request Tracer** — Interactive cloud/serving/orchestration/compute explorer and hop-by-hop `Frontend → API Gateway → Backend → AI Services → Database → External Systems` tracer.
+- **Verified Engineering Work** — Filterable showcase linking strictly to real, inspectable GitHub repositories (zero fabricated clients, testimonials, or metrics).
+- **Honest Contact Form** — Supports live JSON `POST` submission when `VITE_CONTACT_ENDPOINT` is configured; otherwise transparently validates and prepares a one-click `mailto:` draft and formatted clipboard brief.
 
 ---
 
-## 📁 Repository Structure
+## Tech Stack
 
-```
-├── .github/
-│   └── workflows/
-│       ├── ci.yml            # Automated lint, typecheck & build gate
-│       └── deploy.yml        # Zero-cost GitHub Pages automated deployment
-├── public/
-│   ├── brand/                # Approved brand assets (WebP optimized)
-│   ├── 404.html              # SPA deep link router fallback
-│   ├── _headers              # Security headers for Cloudflare / Netlify
-│   ├── _redirects            # SPA redirect rule for Netlify
-│   ├── robots.txt            # Search engine crawler permissions
-│   ├── sitemap.xml           # Search engine index of all 16 pages
-│   └── favicon.ico           # Multi-resolution favicons
-├── src/
-│   ├── components/           # Reusable UI components (Navbar, Footer, Lifecycle, etc.)
-│   ├── data/                 # Verified data structures (services, projects, insights)
-│   ├── pages/                # 16 complete page views
-│   ├── services/             # GitHub API integration & caching
-│   ├── styles/               # Modular CSS design system
-│   ├── types/                # TypeScript interface declarations
-│   ├── App.tsx               # Master route configuration
-│   └── main.tsx              # Application entrypoint
-├── vercel.json               # SPA rewrites & security headers for Vercel
-└── vite.config.ts            # Vite bundler configuration
-```
+- **React 19** + **TypeScript 5** (strict mode)
+- **Vite 6** (with manual chunk splitting)
+- **Tailwind CSS v4** + CSS custom property design tokens
+- **Motion (Framer Motion v12)** + **GSAP 3 (`@gsap/react` + ScrollTrigger)**
+- **React Router 7**
+- **Lucide React** + custom inline SVG marks & schematics
+- **ESLint 9** flat config & **Playwright** browser QA
 
 ---
 
-## 🚀 Local Development
+## Local Development
 
-### Prerequisites
-- Node.js v18+ (tested on Node v24.21.0)
-- npm v9+
-
-### Quickstart
+Prerequisites: Node.js `>= 20` (developed and verified on Node `v24.21.0`).
 
 ```bash
-# 1. Clone the repository
-git clone git@github.com:nexorel/nexorel-website.git
-cd nexorel-website
-
-# 2. Install dependencies
+# Install dependencies
 npm install
 
-# 3. Start local development server
+# Start development server (http://localhost:5173)
 npm run dev
 
-# 4. Run TypeScript checks
+# Run ESLint
+npm run lint
+
+# Run TypeScript type check
 npm run typecheck
 
-# 5. Build for production
+# Compile production bundle + 404 SPA fallback
 npm run build
 
-# 6. Preview production build locally
+# Preview production build locally
 npm run preview
 ```
 
 ---
 
-## 🌐 Zero-Budget Deployment Options
+## Environment Variables
 
-This website is configured out of the box for the four major free hosting providers:
+Copy `.env.example` to `.env.local` if you want direct server-side form submissions:
 
-### 1. GitHub Pages (Recommended)
-1. Push this repository to GitHub (either `nexorel/nexorel.github.io` or `nexorel/nexorel-website`).
-2. Navigate to **Repository Settings** → **Pages**.
-3. Under **Build and deployment**, select **Source: GitHub Actions**.
-4. The `.github/workflows/deploy.yml` pipeline will automatically compile and deploy your site to `https://<org>.github.io` with free HTTPS and zero cost.
+| Variable | Required | Description |
+| :--- | :--- | :--- |
+| `VITE_CONTACT_ENDPOINT` | No | HTTPS endpoint accepting `POST` JSON (`{ name, email, company, service, description }`), such as Formspree or a custom API route. When omitted, the form uses the honest `mailto:` + clipboard draft workflow. |
 
-### 2. Cloudflare Pages
-1. Connect your GitHub repository to Cloudflare Pages.
-2. Build command: `npm run build`
-3. Output directory: `dist`
-4. Automatic free SSL, global CDN, and unlimited bandwidth.
-
-### 3. Vercel
-1. Import the repository into Vercel.
-2. Framework preset: **Vite**.
-3. Output directory: `dist`.
-4. Deploy using the included `vercel.json` for SPA routing and security headers.
+Never commit `.env` or secret values to Git.
 
 ---
 
-## 🔒 Credibility & Honesty Statement
+## Documentation
 
-NEXOREL adheres strictly to transparent engineering:
-- **No Fabricated Statistics**: We do not claim fictitious client revenue numbers or fake customer counts.
-- **No Invented Testimonials**: All case studies represent verified technical codebases and working prototypes.
-- **Demonstrated Engineering**: All featured repositories link to real GitHub codebases with verifiable commit histories.
+- [`docs/WEBSITE_RESEARCH.md`](./docs/WEBSITE_RESEARCH.md) — Live research across 15 benchmark technology websites
+- [`docs/SKILLS_AUDIT.md`](./docs/SKILLS_AUDIT.md) — Security audit & pinned commits for installed project-local skills
+- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — Stack, component layout, animation, accessibility & deployment architecture
 
 ---
 
-## 📬 Contact & Studio Information
+## Deployment
 
-- **Studio**: NEXOREL
-- **Location**: Tunis, Republic of Tunisia
-- **Email**: `ghaithsoltani36@email.com`
-- **GitHub**: [github.com/nexorel](https://github.com/nexorel) | [github.com/ghaithsoltani](https://github.com/ghaithsoltani)
+Pushes to `main` automatically run CI (`.github/workflows/ci.yml`) and deploy `./dist` to **GitHub Pages** (`.github/workflows/deploy.yml`).  
+Compatible `vercel.json`, `public/_headers`, and `public/_redirects` files are also included for Vercel, Cloudflare Pages, or Netlify deployments.

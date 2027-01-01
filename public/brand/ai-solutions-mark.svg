@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="AI Solutions mark">
+  <rect width="64" height="64" rx="14" fill="#0A1128"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" stroke="#2F80ED" stroke-opacity="0.38" stroke-width="1.5"/>
+  <!-- Outer precision frame: isometric compute layers -->
+  <path d="M32 13L50 23.2V31.8L32 42L14 31.8V23.2L32 13Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M14 23.2L32 33.4L50 23.2" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Lower infrastructure foundation chevron -->
+  <path d="M14 39.2L32 49.4L50 39.2" stroke="#2F80ED" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Core vertical intelligence axis -->
+  <path d="M32 21V42" stroke="#2F80ED" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Center active compute node -->
+  <polygon points="32,19 37.5,22.2 32,25.4 26.5,22.2" fill="#2F80ED"/>
+  <circle cx="32" cy="33.4" r="3" fill="#FFFFFF"/>
+</svg>

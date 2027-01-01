@@ -1,41 +1,223 @@
-@import './styles/variables.css';
-@import './styles/base.css';
-@import './styles/layout.css';
-@import './styles/components.css';
-@import './styles/animations.css';
+@import "tailwindcss";
+@import "./styles/tokens.css";
 
-/* Utility classes */
-.text-center { text-align: center; }
-.text-left { text-align: left; }
-.text-right { text-align: right; }
+@theme inline {
+  --color-navy: #0a1128;
+  --color-deep: #060b1a;
+  --color-surface: #0f1836;
+  --color-elevated: #152147;
+  --color-electric: #2f80ed;
+  --color-electric-dark: #1d68cc;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
 
-.text-cyan { color: var(--brand-cyan); }
-.text-emerald { color: var(--brand-emerald); }
-.text-purple { color: var(--brand-purple); }
-.text-amber { color: var(--brand-amber); }
-.text-muted { color: var(--text-muted); }
-.text-secondary { color: var(--text-secondary); }
+@layer base {
+  html {
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
 
-.font-mono { font-family: var(--font-mono); }
-.font-display { font-family: var(--font-display); }
+  body {
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    overflow-x: clip;
+    min-height: 100vh;
+  }
 
-.flex { display: flex; }
-.flex-col { display: flex; flex-direction: column; }
-.items-center { align-items: center; }
-.justify-between { justify-content: space-between; }
-.justify-center { justify-content: center; }
-.gap-2 { gap: 8px; }
-.gap-4 { gap: 16px; }
-.gap-6 { gap: 24px; }
-.gap-8 { gap: 32px; }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
 
-.mt-4 { margin-top: 16px; }
-.mt-6 { margin-top: 24px; }
-.mt-8 { margin-top: 32px; }
-.mt-12 { margin-top: 48px; }
+  ::selection {
+    background-color: var(--color-electric);
+    color: var(--color-white);
+  }
 
-.mb-4 { margin-bottom: 16px; }
-.mb-6 { margin-bottom: 24px; }
-.mb-8 { margin-bottom: 32px; }
+  :focus-visible {
+    outline: 2px solid var(--color-electric);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.16);
+  }
+}
 
-.w-full { width: 100%; }
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  background: var(--color-electric-dark);
+  color: var(--color-white);
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--color-white);
+  transition: top 140ms ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Subtle engineering blueprint grid backgrounds */
+.bg-grid-blueprint {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-dots-subtle {
+  background-image: radial-gradient(rgba(47, 128, 237, 0.22) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Architectural container */
+.container-arch {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-arch {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-arch {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Continuous vertical technology rails (Desktop) */
+@keyframes marquee-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes marquee-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Continuous horizontal technology tickers (Mobile) */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.rail-track-up {
+  display: flex;
+  flex-direction: column;
+  animation: marquee-up var(--rail-duration, 32s) linear infinite;
+  will-change: transform;
+}
+
+.rail-track-down {
+  display: flex;
+  flex-direction: column;
+  animation: marquee-down var(--rail-duration, 36s) linear infinite;
+  will-change: transform;
+}
+
+.ticker-track-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 28s linear infinite;
+  will-change: transform;
+}
+
+.ticker-track-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 32s linear infinite;
+  will-change: transform;
+}
+
+.rail-viewport:hover .rail-track-up,
+.rail-viewport:hover .rail-track-down,
+.rail-viewport:focus-within .rail-track-up,
+.rail-viewport:focus-within .rail-track-down,
+.ticker-viewport:hover .ticker-track-left,
+.ticker-viewport:hover .ticker-track-right {
+  animation-play-state: paused;
+}
+
+/* Edge fade masks for vertical rails and horizontal tickers */
+.mask-fade-y {
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+/* Subtle SVG signal flow animation */
+@keyframes signal-dash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.animate-signal-dash {
+  stroke-dasharray: 6 10;
+  animation: signal-dash 1.25s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rail-track-up,
+  .rail-track-down,
+  .ticker-track-left,
+  .ticker-track-right,
+  .animate-signal-dash {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,33 @@
+:root {
+  /* Official AI Solutions Palette */
+  --color-navy: #0a1128;
+  --color-deep: #060b1a;
+  --color-surface: #0f1836;
+  --color-elevated: #152147;
+
+  --color-electric: #2f80ed;
+  --color-electric-dark: #1d68cc; /* >= 5.1:1 contrast ratio with #FFFFFF */
+  --color-electric-hover: #2471d9;
+  --color-electric-tint: rgba(47, 128, 237, 0.12);
+
+  --color-white: #ffffff;
+  --color-slate-100: #e2e8f0;
+  --color-slate-200: #cbd5e1; /* ~12.5:1 on #0A1128 */
+  --color-slate-300: #a8b7cc; /* ~8.8:1 on #0A1128 */
+  --color-slate-400: #8b9bb4; /* ~6.4:1 on #0A1128 */
+
+  /* Hairline Architectural Borders */
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-electric: rgba(47, 128, 237, 0.45);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Motion */
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+}

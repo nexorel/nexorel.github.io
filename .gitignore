@@ -20,6 +20,10 @@ yarn-debug.log*
 yarn-error.log*
 *.log
 
+# Playwright / Test Outputs
+test-results/
+playwright-report/
+
 # Editor & OS
 .vscode/
 .idea/

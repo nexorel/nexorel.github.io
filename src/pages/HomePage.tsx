@@ -1,17 +1,24 @@
 import React, { useEffect, useState } from 'react';
 import { HeroSection } from '../components/sections/HeroSection';
-import { TechnologyEcosystem } from '../components/sections/TechnologyEcosystem';
-import { CapabilitiesSection } from '../components/sections/CapabilitiesSection';
-import { AgentWorkflowSection } from '../components/sections/AgentWorkflowSection';
-import { InfrastructureSection } from '../components/sections/InfrastructureSection';
-import { SystemIntegrationSection } from '../components/sections/SystemIntegrationSection';
-import { WhyAISolutionsSection } from '../components/sections/WhyAISolutionsSection';
-import { ApproachSection } from '../components/sections/ApproachSection';
-import { ProjectsSection } from '../components/sections/ProjectsSection';
+import { TechnologyEcosystemMarquee } from '../components/sections/TechnologyEcosystemMarquee';
+import { AgentStorytellingSection } from '../components/sections/AgentStorytellingSection';
+import { SolutionsLightSection } from '../components/sections/SolutionsLightSection';
+import { WorkBentoSection } from '../components/sections/WorkBentoSection';
+import { DifferenceComparisonSection } from '../components/sections/DifferenceComparisonSection';
+import { ApproachAndDemoSection } from '../components/sections/ApproachAndDemoSection';
 import { ContactSection } from '../components/sections/ContactSection';
 
-export const HomePage: React.FC = () => {
-  const [selectedService, setSelectedService] = useState<string | undefined>(undefined);
+interface HomePageProps {
+  externalSelectedService?: string;
+  onSelectServiceChange?: (serviceValue: string) => void;
+}
+
+export const HomePage: React.FC<HomePageProps> = ({
+  externalSelectedService,
+  onSelectServiceChange,
+}) => {
+  const [localService, setLocalService] = useState<string | undefined>(undefined);
+  const selectedService = externalSelectedService ?? localService;
 
   useEffect(() => {
     document.title = "AI Solutions — Engineering Intelligence. Building What's Next.";
@@ -22,7 +29,8 @@ export const HomePage: React.FC = () => {
   };
 
   const handleSelectService = (serviceValue: string) => {
-    setSelectedService(serviceValue);
+    setLocalService(serviceValue);
+    onSelectServiceChange?.(serviceValue);
     scrollTo('contact');
   };
 
@@ -32,14 +40,15 @@ export const HomePage: React.FC = () => {
         onExplore={() => scrollTo('capabilities')}
         onStartProject={() => scrollTo('contact')}
       />
-      <TechnologyEcosystem />
-      <CapabilitiesSection onSelectServiceForContact={handleSelectService} />
-      <AgentWorkflowSection />
-      <InfrastructureSection />
-      <SystemIntegrationSection />
-      <WhyAISolutionsSection />
-      <ApproachSection />
-      <ProjectsSection />
+      <TechnologyEcosystemMarquee />
+      <AgentStorytellingSection onStartProject={() => scrollTo('contact')} />
+      <SolutionsLightSection onSelectServiceForContact={handleSelectService} />
+      <WorkBentoSection onStartProject={() => scrollTo('contact')} />
+      <DifferenceComparisonSection />
+      <ApproachAndDemoSection
+        onStartProject={() => scrollTo('contact')}
+        onSelectService={handleSelectService}
+      />
       <ContactSection preselectedService={selectedService} />
     </>
   );

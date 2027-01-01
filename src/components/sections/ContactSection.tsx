@@ -26,7 +26,7 @@ const SERVICE_OPTIONS = [
   'AI Consulting & Implementation',
 ];
 
-type SubmitState = 'idle' | 'submitting' | 'sent_live' | 'draft_ready' | 'error';
+type SubmitState = 'idle' | 'submitting' | 'sent_live' | 'activation_needed' | 'error';
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
   preselectedService,
@@ -83,44 +83,64 @@ ${description.trim()}`;
     if (honeypot.trim()) return; // Silent bot trap
     if (!validate()) return;
 
-    // Honest behavior: only send POST if a real endpoint is configured via env var
-    if (COMPANY.contactEndpoint) {
-      setSubmitState('submitting');
-      setSubmitMessage('');
-      try {
-        const res = await fetch(COMPANY.contactEndpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            name: name.trim(),
-            email: email.trim(),
-            company: company.trim(),
-            service,
-            description: description.trim(),
-          }),
-        });
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-        setSubmitState('sent_live');
-        setSubmitMessage('Your inquiry was delivered to our configured endpoint. Thank you.');
-      } catch {
-        setSubmitState('error');
-        setSubmitMessage(
-          'Could not reach the configured submission endpoint. You can send the validated brief directly via email or copy it below.',
-        );
-      }
-      return;
-    }
+    setSubmitState('submitting');
+    setSubmitMessage('');
 
-    // No backend configured on static hosting: never display a fake "Sent" state!
-    setSubmitState('draft_ready');
-    setSubmitMessage(
-      'Direct server submission is not configured on this static deployment (VITE_CONTACT_ENDPOINT is unset). Your brief is validated and ready—send it via your email client or copy the formatted text below.',
-    );
+    try {
+      const res = await fetch(COMPANY.contactEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          company: company.trim() || 'Not specified',
+          service,
+          message: description.trim(),
+          _subject: `[AI Solutions] ${service} — ${name.trim()}`,
+          _template: 'table',
+          _captcha: 'false',
+          _honey: honeypot,
+        }),
+      });
+
+      const data = await res.json().catch(() => null) as {
+        success?: boolean | string;
+        message?: string;
+      } | null;
+
+      const isExplicitFailure =
+        data?.success === false || data?.success === 'false';
+
+      if (res.ok && !isExplicitFailure) {
+        setSubmitState('sent_live');
+        setSubmitMessage(
+          'Thank you — your project inquiry has been delivered to our team. We’ll review your details and follow up shortly.',
+        );
+        return;
+      }
+
+      if (
+        isExplicitFailure &&
+        typeof data?.message === 'string' &&
+        /activat/i.test(data.message)
+      ) {
+        setSubmitState('activation_needed');
+        setSubmitMessage(
+          `One-time form activation has been sent to ${COMPANY.email}. Once confirmed, future inquiries will deliver automatically. Meanwhile, you can send this brief directly via email or copy it below.`,
+        );
+        return;
+      }
+
+      throw new Error(data?.message || `HTTP ${res.status}`);
+    } catch {
+      setSubmitState('error');
+      setSubmitMessage(
+        'We couldn’t submit the form right now. Please try again, or send your brief directly via email below.',
+      );
+    }
   };
 
   const handleCopy = async () => {
@@ -183,15 +203,12 @@ ${description.trim()}`;
               </div>
             </div>
 
-            {!COMPANY.contactEndpoint && (
-              <div className="flex items-start gap-2.5 text-xs text-slate-400 leading-relaxed">
-                <Info className="w-4 h-4 text-[#2F80ED] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>
-                  Static hosting mode: submitting this form validates and prepares a
-                  ready-to-send email brief rather than storing data on a hidden server.
-                </span>
-              </div>
-            )}
+            <div className="flex items-start gap-2.5 text-xs text-slate-400 leading-relaxed">
+              <Info className="w-4 h-4 text-[#2F80ED] shrink-0 mt-0.5" aria-hidden="true" />
+              <span>
+                Your details are used solely to review and reply to your inquiry.
+              </span>
+            </div>
           </div>
 
           {/* Right column: Contact form */}
@@ -202,7 +219,7 @@ ${description.trim()}`;
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <h3 className="font-display font-bold text-2xl text-white">
-                  Inquiry Delivered
+                  Inquiry Sent
                 </h3>
                 <p className="text-sm text-slate-300 max-w-md mx-auto">
                   {submitMessage}
@@ -379,15 +396,13 @@ ${description.trim()}`;
                   <Send className="w-4 h-4" aria-hidden="true" />
                   <span>
                     {submitState === 'submitting'
-                      ? 'Submitting…'
-                      : COMPANY.contactEndpoint
-                        ? 'Send Project Inquiry'
-                        : 'Validate & Prepare Email Brief'}
+                      ? 'Sending Inquiry…'
+                      : 'Send Project Inquiry'}
                   </span>
                 </button>
 
-                {/* Honest fallback / error panel when static or endpoint fails */}
-                {(submitState === 'draft_ready' || submitState === 'error') && (
+                {/* Honest activation notice or error fallback */}
+                {(submitState === 'activation_needed' || submitState === 'error') && (
                   <div
                     role="status"
                     className={`rounded-lg border p-4 space-y-3 ${

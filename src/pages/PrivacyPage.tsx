@@ -48,20 +48,19 @@ export const PrivacyPage: React.FC = () => {
               2. Contact Form Behavior
             </h2>
             <p>
-              When no backend submission endpoint (<code className="font-mono text-xs text-[#7AB3FF]">VITE_CONTACT_ENDPOINT</code>)
-              is configured, information typed into the contact form stays exclusively in
-              your browser to validate and prepare an email draft. Nothing is silently
-              transmitted or stored on a server.
-            </p>
-            <p>
-              If you send us an email directly at{' '}
+              When you submit the contact form, your inquiry fields are transmitted over
+              HTTPS via FormSubmit (or our configured form endpoint) directly to{' '}
               <a
                 href={`mailto:${COMPANY.email}`}
                 className="text-[#7AB3FF] hover:text-white underline"
               >
                 {COMPANY.email}
               </a>
-              , we use your contact details solely to evaluate and reply to your inquiry.
+              . We use those details solely to review and reply to your inquiry.
+            </p>
+            <p>
+              You may also contact us directly by email at any time if you prefer not to
+              use the form.
             </p>
           </section>
 

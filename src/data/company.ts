@@ -9,7 +9,9 @@ export const COMPANY = {
   siteUrl: 'https://nexorel.github.io',
   githubPrimary: 'https://github.com/ghaithsoltani',
   githubOrg: 'https://github.com/nexorel',
-  contactEndpoint: import.meta.env.VITE_CONTACT_ENDPOINT?.trim() || '',
+  contactEndpoint:
+    import.meta.env.VITE_CONTACT_ENDPOINT?.trim() ||
+    'https://formsubmit.co/ajax/ghaithsoltani36@email.com',
 } as const;
 
 export const NAV_LINKS = [

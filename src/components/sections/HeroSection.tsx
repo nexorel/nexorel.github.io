@@ -1,127 +1,122 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { ArrowRight, ArrowDownRight } from 'lucide-react';
-import { SystemArchitectureCanvas } from '../visuals/SystemArchitectureCanvas';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ArrowRight, Zap } from 'lucide-react';
 
 interface HeroSectionProps {
   onExplore: () => void;
   onStartProject: () => void;
+  onOpenSelector?: () => void;
 }
+
+const STATUS_MESSAGES = [
+  '[ENGINEERING INTELLIGENCE...]',
+  '[ORCHESTRATING AI AGENTS...]',
+  '[AUTOMATING WORKFLOWS...]',
+  '[DEPLOYING CLOUD INFRA...]',
+];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onExplore,
   onStartProject,
 }) => {
+  const [statusIdx, setStatusIdx] = useState(0);
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+    const id = window.setInterval(() => {
+      setStatusIdx((prev) => (prev + 1) % STATUS_MESSAGES.length);
+    }, 3200);
+    return () => window.clearInterval(id);
+  }, []);
+
   return (
     <section
       id="hero"
-      className="relative pt-[112px] pb-20 lg:pt-[136px] lg:pb-28 bg-[#0A1128] bg-grid-blueprint overflow-x-clip border-b border-white/10"
+      className="relative bg-ambient-hero pt-[148px] sm:pt-[172px] pb-16 sm:pb-24 overflow-x-clip"
     >
-      {/* Subtle architectural radial illumination (restrained, never neon) */}
+      {/* Subtle precision grid overlay faded at edges */}
       <div
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-[#2F80ED]/10 blur-[120px] rounded-full"
+        className="pointer-events-none absolute inset-0 bg-grid-blueprint opacity-30 [mask-image:radial-gradient(ellipse_at_center,#000_25%,transparent_75%)]"
         aria-hidden="true"
       />
 
-      <div className="container-arch relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left column: Clear engineering statement & CTAs */}
-          <div className="lg:col-span-6 space-y-7">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/15 bg-[#0F1836] max-w-full"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2F80ED] shrink-0" aria-hidden="true" />
-              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.11em] sm:tracking-[0.14em] text-slate-200 whitespace-nowrap">
-                AI Engineering · Automation · Infra
-              </span>
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display font-bold text-white text-[2.35rem] sm:text-[3.15rem] xl:text-[3.45rem] leading-[1.08] tracking-[-0.035em]"
-            >
-              <span className="block sm:whitespace-nowrap">Engineering Intelligence.</span>
-              <span className="block text-[#2F80ED] sm:whitespace-nowrap">Building What’s Next.</span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl"
-            >
-              We engineer AI-powered systems, intelligent automation, and scalable
-              software infrastructure that help businesses operate smarter and grow faster.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1"
-            >
-              <button
-                type="button"
-                onClick={onStartProject}
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md bg-[#1D68CC] hover:bg-[#2471D9] text-white text-sm font-semibold border border-[#2F80ED]/70 transition-colors cursor-pointer"
+      <div className="container-arch relative flex flex-col items-center text-center">
+        {/* Animated cycling status pill (matching reference [COMPILING...] badge) */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="inline-flex items-center gap-2.5 h-10 pl-1.5 pr-4 rounded-full border border-white/15 bg-[#0A1128]/85 backdrop-blur-md shadow-[0_8px_28px_rgba(0,0,0,0.35)] mb-8"
+        >
+          <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/10 border border-[#2F80ED]/45 text-[#7AB3FF]">
+            <Zap className="w-3.5 h-3.5 animate-pulse-soft" aria-hidden="true" />
+          </span>
+          <span className="relative overflow-hidden min-w-[205px] sm:min-w-[228px] h-5 flex items-center justify-center font-mono text-[11px] sm:text-xs tracking-[0.06em] text-slate-100">
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={STATUS_MESSAGES[statusIdx]}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28 }}
+                className="whitespace-nowrap"
               >
-                <span>Let’s Build Something</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+                {STATUS_MESSAGES[statusIdx]}
+              </motion.span>
+            </AnimatePresence>
+          </span>
+        </motion.div>
 
-              <button
-                type="button"
-                onClick={onExplore}
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md bg-[#0F1836] hover:bg-[#152147] text-white text-sm font-medium border border-white/15 hover:border-white/30 transition-colors cursor-pointer"
-              >
-                <span>Explore Our Capabilities</span>
-                <ArrowDownRight className="w-4 h-4 text-[#2F80ED]" aria-hidden="true" />
-              </button>
-            </motion.div>
+        {/* Centered bold headline */}
+        <motion.h1
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="font-display font-bold text-white text-[2.45rem] sm:text-[3.65rem] lg:text-[4.35rem] leading-[1.06] tracking-[-0.035em] max-w-4xl"
+        >
+          Engineering Intelligence.
+          <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#CBE2FF] to-[#2F80ED]">
+            Building What’s Next.
+          </span>
+        </motion.h1>
 
-            {/* Technical index strip */}
-            <motion.dl
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.34 }}
-              className="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg"
-            >
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
-                  Focus
-                </dt>
-                <dd className="text-sm font-medium text-white mt-1">AI & Systems</dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
-                  Scope
-                </dt>
-                <dd className="text-sm font-medium text-white mt-1">Build to Deploy</dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
-                  Markets
-                </dt>
-                <dd className="text-sm font-medium text-white mt-1">Global Delivery</dd>
-              </div>
-            </motion.dl>
-          </div>
+        {/* Supporting subtitle */}
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl"
+        >
+          We engineer AI-powered systems, intelligent automation, and scalable
+          software infrastructure that help businesses operate smarter and grow faster.
+        </motion.p>
 
-          {/* Right column: Interactive multi-layer system topology */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
+        {/* Luminous white pill primary CTA + subtle explore action */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10 flex flex-col sm:flex-row items-center gap-4"
+        >
+          <button
+            type="button"
+            onClick={onStartProject}
+            className="btn-pill-glow inline-flex items-center justify-center gap-2 h-13 px-8 text-[15px] cursor-pointer"
           >
-            <SystemArchitectureCanvas />
-          </motion.div>
-        </div>
+            <span>Let’s Build Something</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onExplore}
+            className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-full text-sm font-medium text-slate-200 hover:text-white border border-white/15 hover:border-white/35 bg-white/[0.03] transition-colors cursor-pointer"
+          >
+            <span>Explore Solutions</span>
+            <ArrowRight className="w-4 h-4 text-[#7AB3FF]" aria-hidden="true" />
+          </button>
+        </motion.div>
       </div>
     </section>
   );

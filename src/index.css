@@ -221,3 +221,176 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ============================================================================
+   Technology Ecosystem Marquee (Isolated Left-to-Right Seamless CSS Ticker)
+   ============================================================================ */
+@keyframes technology-marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.technology-marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.technology-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation-name: technology-marquee-right;
+  animation-duration: var(--marquee-duration, 52s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.technology-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--marquee-gap, 14px);
+  padding-right: var(--marquee-gap, 14px);
+}
+
+@media (hover: hover) {
+  .technology-marquee-viewport:hover .technology-marquee-track,
+  .technology-marquee-viewport:focus-within .technology-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (max-width: 1024px) {
+  .technology-marquee-group {
+    --marquee-gap: 12px;
+  }
+  .technology-marquee-track {
+    --marquee-duration: 44s;
+  }
+}
+
+@media (max-width: 640px) {
+  .technology-marquee-group {
+    --marquee-gap: 10px;
+  }
+  .technology-marquee-track {
+    --marquee-duration: 38s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .technology-marquee-track {
+    animation: none !important;
+    transform: none !important;
+    width: 100%;
+  }
+
+  .technology-marquee-duplicate {
+    display: none !important;
+  }
+
+  .technology-marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .animate-dotted-flow,
+  .animate-pulse-soft {
+    animation: none !important;
+  }
+}
+
+/* ============================================================================
+   Reference-Inspired Ambient Dark Surfaces, Glowing Pill CTAs & Orbital Flow
+   ============================================================================ */
+.bg-ambient-hero {
+  background-color: #070c1d;
+  background-image:
+    radial-gradient(58% 64% at 4% 18%, rgba(47, 128, 237, 0.24) 0%, rgba(10, 17, 40, 0) 70%),
+    radial-gradient(52% 62% at 96% 24%, rgba(96, 165, 250, 0.16) 0%, rgba(10, 17, 40, 0) 72%),
+    radial-gradient(46% 42% at 50% 96%, rgba(47, 128, 237, 0.1) 0%, rgba(7, 12, 29, 0) 75%);
+}
+
+.bg-ambient-dark {
+  background-color: #070c1d;
+  background-image:
+    radial-gradient(48% 72% at 92% 45%, rgba(47, 128, 237, 0.2) 0%, rgba(7, 12, 29, 0) 70%),
+    radial-gradient(42% 68% at 8% 82%, rgba(56, 189, 248, 0.08) 0%, rgba(7, 12, 29, 0) 70%);
+}
+
+.bg-ambient-cta {
+  background-color: #070c1d;
+  background-image:
+    radial-gradient(45% 95% at 15% 100%, rgba(47, 128, 237, 0.22) 0%, rgba(7, 12, 29, 0) 70%),
+    radial-gradient(40% 90% at 85% 0%, rgba(96, 165, 250, 0.16) 0%, rgba(7, 12, 29, 0) 70%);
+}
+
+.btn-pill-glow {
+  background-color: #ffffff;
+  color: #0a1128;
+  border-radius: 9999px;
+  font-weight: 600;
+  box-shadow: 0 0 38px rgba(47, 128, 237, 0.42), 0 4px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 180ms var(--ease-architectural), box-shadow 220ms ease, background-color 180ms ease;
+}
+
+.btn-pill-glow:hover {
+  background-color: #f8fafc;
+  transform: translateY(-1px);
+  box-shadow: 0 0 54px rgba(47, 128, 237, 0.65), 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes dotted-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-dotted-flow {
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+  animation: dotted-flow 1.6s linear infinite;
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2.2s ease-in-out infinite;
+}
+
+/* Progress bar fill inside active storytelling accordion item */
+@keyframes accordion-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.accordion-progress-bar {
+  transform-origin: left center;
+  animation: accordion-progress 6.5s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-progress-bar {
+    animation: none !important;
+    transform: scaleX(1);
+  }
+}
+

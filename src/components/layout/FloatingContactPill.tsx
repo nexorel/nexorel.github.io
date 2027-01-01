@@ -11,20 +11,20 @@ export const FloatingContactPill: React.FC = () => {
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2.5 pointer-events-none">
       {showBubble && (
-        <div className="hidden xl:flex pointer-events-auto relative items-center gap-2.5 rounded-2xl bg-white text-[#0A1128] px-3.5 py-2.5 shadow-[0_14px_40px_-10px_rgba(0,0,0,0.45)] border border-slate-200 max-w-[235px]">
+        <div className="hidden xl:flex pointer-events-auto relative items-center gap-3 rounded-2xl bg-white text-[#0A1128] px-3.5 py-2.5 shadow-[0_14px_40px_-10px_rgba(0,0,0,0.45)] border border-slate-200 max-w-[265px]">
           <img
-            src="/brand/ai-solutions-mark.webp"
-            alt=""
-            width="28"
-            height="28"
-            className="w-7 h-7 rounded-full object-cover border border-[#2F80ED]/40 shrink-0"
+            src="/brand/founder-avatar.webp"
+            alt="Ghaith Soltani"
+            width="36"
+            height="36"
+            className="w-9 h-9 rounded-full object-cover object-top border border-[#2F80ED]/45 shrink-0 bg-[#060B1A]"
           />
           <button
             type="button"
             onClick={scrollToContact}
             className="text-left text-[11.5px] leading-snug font-medium text-[#0A1128] hover:text-[#1D68CC] transition-colors cursor-pointer"
           >
-            Have an AI or automation project? Let’s talk.
+            Hi, I’m Ghaith — have an AI or automation project? Let’s talk.
           </button>
           <button
             type="button"

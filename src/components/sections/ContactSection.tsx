@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Info,
   MapPin,
+  Github,
 } from 'lucide-react';
 import { COMPANY } from '../../data/company';
 
@@ -174,30 +175,73 @@ ${description.trim()}`;
               practical technical perspective.
             </p>
 
-            <div className="rounded-xl border border-white/12 bg-[#0A1128] p-5 space-y-4">
-              <div className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-[#2F80ED] mt-0.5 shrink-0" aria-hidden="true" />
-                <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
-                    Direct Email
+            <div className="rounded-xl border border-white/12 bg-[#0A1128] p-5 sm:p-6 space-y-5">
+              {/* Founder & Lead Engineer accountability header */}
+              <div className="flex items-start gap-4 pb-5 border-b border-white/10">
+                <img
+                  src="/brand/founder-portrait.webp"
+                  alt="Ghaith Soltani, Founder & Lead AI Engineer at AI Solutions"
+                  width="96"
+                  height="112"
+                  decoding="async"
+                  className="w-20 h-24 sm:w-24 sm:h-28 rounded-xl object-cover object-top border border-[#2F80ED]/45 bg-[#060B1A] shrink-0"
+                />
+                <div className="min-w-0 space-y-1.5">
+                  <div className="font-display font-bold text-lg text-white leading-tight">
+                    Ghaith Soltani
                   </div>
-                  <a
-                    href={`mailto:${COMPANY.email}`}
-                    className="text-sm sm:text-base font-medium text-white hover:text-[#7AB3FF] transition-colors break-all"
-                  >
-                    {COMPANY.email}
-                  </a>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#7AB3FF]">
+                    Founder &amp; Lead AI Engineer
+                  </div>
+                  <p className="text-xs text-slate-300 leading-relaxed pt-1">
+                    You work directly with the engineer architecting and building your
+                    system—no middlemen or sales handoffs.
+                  </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 pt-4 border-t border-white/10">
-                <MapPin className="w-5 h-5 text-[#2F80ED] mt-0.5 shrink-0" aria-hidden="true" />
-                <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
-                    Base & Markets
+              <div className="space-y-4">
+                <div className="flex items-start gap-3">
+                  <Mail className="w-4 h-4 text-[#2F80ED] mt-1 shrink-0" aria-hidden="true" />
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
+                      Direct Email
+                    </div>
+                    <a
+                      href={`mailto:${COMPANY.email}`}
+                      className="text-sm sm:text-base font-medium text-white hover:text-[#7AB3FF] transition-colors break-all"
+                    >
+                      {COMPANY.email}
+                    </a>
                   </div>
-                  <div className="text-sm text-slate-200">
-                    {COMPANY.location} · Serving Tunisia, Europe, US, Canada & global teams
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-[#2F80ED] mt-1 shrink-0" aria-hidden="true" />
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
+                      Base &amp; Markets
+                    </div>
+                    <div className="text-sm text-slate-200">
+                      {COMPANY.location} · Serving Tunisia, Europe, US, Canada &amp; global teams
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Github className="w-4 h-4 text-[#2F80ED] mt-1 shrink-0" aria-hidden="true" />
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
+                      Verified Engineering Profile
+                    </div>
+                    <a
+                      href={COMPANY.githubPrimary}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-medium text-slate-200 hover:text-[#7AB3FF] transition-colors"
+                    >
+                      github.com/ghaithsoltani
+                    </a>
                   </div>
                 </div>
               </div>
